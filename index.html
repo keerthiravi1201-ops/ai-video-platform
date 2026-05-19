@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>AI Video Magic</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Studio - Free AI Video Generator</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Segoe UI', sans-serif;
     background: #0a0a0f;
     color: #fff;
     min-height: 100vh;
   }
-
-  /* NAVBAR */
   nav {
     display: flex;
     justify-content: space-between;
@@ -24,6 +22,7 @@
     position: sticky;
     top: 0;
     z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
   }
   .logo {
     font-size: 22px;
@@ -33,59 +32,58 @@
     -webkit-text-fill-color: transparent;
   }
   .nav-btn {
-    background: linear-gradient(135deg, #a855f7, #ec4899);
+    background: linear-gradient(90deg, #a855f7, #ec4899);
     border: none;
-    color: #fff;
+    color: white;
     padding: 10px 20px;
     border-radius: 25px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     font-size: 14px;
   }
-
-  /* HERO */
   .hero {
     text-align: center;
-    padding: 80px 24px 60px;
+    padding: 80px 20px 60px;
     background: radial-gradient(ellipse at top, #1a0533 0%, #0a0a0f 70%);
   }
   .badge {
     display: inline-block;
     background: rgba(168,85,247,0.2);
     border: 1px solid #a855f7;
-    color: #c084fc;
+    color: #a855f7;
     padding: 6px 16px;
     border-radius: 20px;
     font-size: 13px;
     margin-bottom: 20px;
   }
   .hero h1 {
-    font-size: 38px;
+    font-size: clamp(28px, 7vw, 56px);
     font-weight: 900;
     line-height: 1.2;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
   }
   .hero h1 span {
-    background: linear-gradient(90deg, #a855f7, #ec4899, #f97316);
+    background: linear-gradient(90deg, #a855f7, #ec4899);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .hero p {
-    color: #aaa;
     font-size: 16px;
-    margin-bottom: 32px;
+    color: #aaa;
+    max-width: 500px;
+    margin: 0 auto 36px;
     line-height: 1.6;
   }
   .hero-btns {
     display: flex;
-    gap: 12px;
+    gap: 14px;
     justify-content: center;
     flex-wrap: wrap;
   }
   .btn-primary {
-    background: linear-gradient(135deg, #a855f7, #ec4899);
-    color: #fff;
+    background: linear-gradient(90deg, #a855f7, #ec4899);
     border: none;
+    color: white;
     padding: 14px 28px;
     border-radius: 30px;
     font-size: 16px;
@@ -94,375 +92,615 @@
   }
   .btn-secondary {
     background: transparent;
-    color: #fff;
-    border: 2px solid #333;
+    border: 2px solid #a855f7;
+    color: #a855f7;
     padding: 14px 28px;
     border-radius: 30px;
     font-size: 16px;
+    font-weight: 700;
     cursor: pointer;
   }
-
-  /* FEATURES */
-  .section {
-    padding: 60px 24px;
+  .features {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
   }
   .section-title {
     text-align: center;
-    font-size: 28px;
+    font-size: clamp(22px, 5vw, 36px);
     font-weight: 800;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .section-sub {
     text-align: center;
     color: #888;
-    margin-bottom: 36px;
+    margin-bottom: 40px;
     font-size: 15px;
   }
-  .features-grid {
+  .cards {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 16px;
-    max-width: 700px;
-    margin: 0 auto;
   }
-  .feature-card {
+  .card {
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 16px;
-    padding: 20px;
+    padding: 24px 16px;
     text-align: center;
-    transition: transform 0.2s;
+    transition: 0.3s;
+    cursor: pointer;
   }
-  .feature-card:hover { transform: translateY(-4px); }
-  .feature-icon { font-size: 32px; margin-bottom: 10px; }
-  .feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-  .feature-card p { font-size: 12px; color: #888; }
-
-  /* GENERATOR SECTION */
-  .generator {
-    background: rgba(168,85,247,0.05);
-    border: 1px solid rgba(168,85,247,0.2);
-    border-radius: 24px;
-    padding: 32px 24px;
-    max-width: 600px;
+  .card:hover {
+    background: rgba(168,85,247,0.15);
+    border-color: #a855f7;
+    transform: translateY(-4px);
+  }
+  .card-icon { font-size: 36px; margin-bottom: 12px; }
+  .card-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .card-desc { font-size: 12px; color: #888; line-height: 1.4; }
+  .tool-section {
+    padding: 60px 20px;
+    background: rgba(255,255,255,0.02);
+  }
+  .tool-box {
+    max-width: 700px;
     margin: 0 auto;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 30px 24px;
   }
   .tabs {
     display: flex;
-    background: rgba(255,255,255,0.05);
-    border-radius: 12px;
-    padding: 4px;
+    gap: 8px;
     margin-bottom: 24px;
-    gap: 4px;
+    flex-wrap: wrap;
   }
   .tab {
-    flex: 1;
-    padding: 10px;
-    border: none;
-    background: transparent;
-    color: #888;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .tab.active {
-    background: linear-gradient(135deg, #a855f7, #ec4899);
-    color: #fff;
-  }
-  .input-area {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  .input-area textarea {
-    width: 100%;
-    background: transparent;
-    border: none;
-    color: #fff;
-    font-size: 15px;
-    resize: none;
-    outline: none;
-    min-height: 100px;
-  }
-  .input-area textarea::placeholder { color: #555; }
-  .style-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-  .chip {
     padding: 8px 16px;
     border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
     background: transparent;
-    color: #ccc;
-    font-size: 13px;
+    color: #aaa;
     cursor: pointer;
-    transition: all 0.2s;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
   }
-  .chip.selected {
-    background: rgba(168,85,247,0.3);
-    border-color: #a855f7;
-    color: #fff;
+  .tab.active {
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    border-color: transparent;
+    color: white;
+  }
+  .input-area {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 16px;
+    color: white;
+    font-size: 14px;
+    resize: none;
+    height: 120px;
+    margin-bottom: 16px;
+    font-family: inherit;
+  }
+  .input-area::placeholder { color: #666; }
+  .api-input {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 12px 16px;
+    color: white;
+    font-size: 13px;
+    margin-bottom: 16px;
+    font-family: inherit;
+  }
+  .api-input::placeholder { color: #666; }
+  .settings-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .select-box {
+    flex: 1;
+    min-width: 120px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px;
+    color: white;
+    font-size: 13px;
   }
   .generate-btn {
     width: 100%;
-    padding: 16px;
-    background: linear-gradient(135deg, #a855f7, #ec4899);
+    background: linear-gradient(90deg, #a855f7, #ec4899);
     border: none;
+    color: white;
+    padding: 16px;
     border-radius: 14px;
-    color: #fff;
-    font-size: 17px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 700;
     cursor: pointer;
-    letter-spacing: 0.5px;
+    transition: 0.3s;
   }
-  .generate-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
-  /* OUTPUT */
+  .generate-btn:hover { opacity: 0.9; transform: scale(1.01); }
+  .generate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .output-box {
-    display: none;
     margin-top: 20px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.3);
+    border: 1px dashed rgba(255,255,255,0.2);
     border-radius: 14px;
-    padding: 20px;
+    padding: 30px 20px;
     text-align: center;
+    display: none;
   }
-  .loading-spinner {
-    width: 48px;
-    height: 48px;
-    border: 4px solid rgba(168,85,247,0.2);
-    border-top-color: #a855f7;
+  .output-box.show { display: block; }
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+  .loading.show { display: block; }
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(168,85,247,0.3);
+    border-top: 3px solid #a855f7;
     border-radius: 50%;
     animation: spin 1s linear infinite;
     margin: 0 auto 12px;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* STATS */
-  .stats {
-    display: flex;
-    justify-content: center;
-    gap: 32px;
-    flex-wrap: wrap;
-    padding: 40px 24px;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+  .error-box {
+    background: rgba(255,50,50,0.1);
+    border: 1px solid rgba(255,50,50,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-top: 12px;
+    display: none;
   }
-  .stat-item { text-align: center; }
-  .stat-num {
-    font-size: 28px;
-    font-weight: 900;
+  .error-box.show { display: block; }
+  .success-box {
+    background: rgba(50,255,100,0.1);
+    border: 1px solid rgba(50,255,100,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #6bff8e;
+    font-size: 13px;
+    margin-top: 12px;
+    display: none;
+  }
+  .success-box.show { display: block; }
+  .how {
+    padding: 60px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .step-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .step-num {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    margin: 0 auto 14px;
+    font-size: 16px;
+  }
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: #555;
+    font-size: 13px;
+  }
+  footer span {
     background: linear-gradient(90deg, #a855f7, #ec4899);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    font-weight: 700;
   }
-  .stat-label { color: #666; font-size: 13px; margin-top: 4px; }
-
-  /* FOOTER */
-  footer {
-    text-align: center;
-    padding: 24px;
-    color: #444;
-    font-size: 13px;
+  audio {
+    width: 100%;
+    margin-top: 16px;
+    border-radius: 10px;
   }
-
-  @media(max-width:400px) {
-    .hero h1 { font-size: 30px; }
-    .features-grid { grid-template-columns: 1fr 1fr; }
+  .api-key-section {
+    background: rgba(168,85,247,0.1);
+    border: 1px solid rgba(168,85,247,0.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .api-key-label {
+    font-size: 12px;
+    color: #a855f7;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .save-key-btn {
+    background: rgba(168,85,247,0.3);
+    border: 1px solid #a855f7;
+    color: #a855f7;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .key-saved {
+    color: #6bff8e;
+    font-size: 12px;
+    margin-top: 6px;
+    display: none;
   }
 </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav>
-  <div class="logo">✨ VideoMagic AI</div>
-  <button class="nav-btn">Try Free</button>
+  <div class="logo">⚡ AI Video Studio</div>
+  <button class="nav-btn" onclick="scrollToTool()">Get Started Free</button>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
-  <div class="badge">🚀 Free AI Video Generator</div>
-  <h1>Create <span>Stunning AI Videos</span> in Seconds</h1>
-  <p>Text to video, AI avatars, cartoons & more.<br/>No skills needed. 100% Free.</p>
+  <div class="badge">✨ 100% Free AI Video Generator</div>
+  <h1>Create <span>AI Videos</span><br>In Seconds</h1>
+  <p>Transform your text and images into stunning videos using the power of AI — completely free!</p>
   <div class="hero-btns">
-    <button class="btn-primary" onclick="scrollToGen()">🎬 Start Creating Free</button>
+    <button class="btn-primary" onclick="scrollToTool()">🎬 Start Creating</button>
     <button class="btn-secondary">▶ Watch Demo</button>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats">
-  <div class="stat-item">
-    <div class="stat-num">50K+</div>
-    <div class="stat-label">Videos Created</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">10K+</div>
-    <div class="stat-label">Happy Users</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">100%</div>
-    <div class="stat-label">Free Forever</div>
-  </div>
-</div>
-
-<!-- FEATURES -->
-<section class="section">
-  <h2 class="section-title">Everything You Need 🎯</h2>
-  <p class="section-sub">Professional AI tools — completely free</p>
-  <div class="features-grid">
-    <div class="feature-card">
-      <div class="feature-icon">🎬</div>
-      <h3>Text to Video</h3>
-      <p>Type anything, get a video instantly</p>
+<section class="features">
+  <h2 class="section-title">Everything You Need</h2>
+  <p class="section-sub">Powerful AI tools — all free, no signup required</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <div class="card-title">Text to Video</div>
+      <div class="card-desc">Type anything, get a video instantly</div>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon">🖼️</div>
-      <h3>Image to Video</h3>
-      <p>Animate your photos with AI</p>
+    <div class="card">
+      <div class="card-icon">🖼️</div>
+      <div class="card-title">Image to Video</div>
+      <div class="card-desc">Animate your photos with AI</div>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon">🤖</div>
-      <h3>AI Avatars</h3>
-      <p>Talking AI characters for your videos</p>
+    <div class="card">
+      <div class="card-icon">🎙️</div>
+      <div class="card-title">AI Voice</div>
+      <div class="card-desc">Natural voices in 20+ languages</div>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon">🎨</div>
-      <h3>Cartoon Style</h3>
-      <p>Kids friendly cartoon videos</p>
+    <div class="card">
+      <div class="card-icon">📝</div>
+      <div class="card-title">AI Subtitles</div>
+      <div class="card-desc">Auto captions for all videos</div>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon">🎙️</div>
-      <h3>AI Voice</h3>
-      <p>Natural voiceover in any language</p>
+    <div class="card">
+      <div class="card-icon">🧑‍🎤</div>
+      <div class="card-title">AI Avatars</div>
+      <div class="card-desc">Realistic AI presenters</div>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon">📝</div>
-      <h3>AI Subtitles</h3>
-      <p>Auto subtitles added instantly</p>
+    <div class="card">
+      <div class="card-icon">✨</div>
+      <div class="card-title">AI Effects</div>
+      <div class="card-desc">Cinematic effects instantly</div>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon">✨</div>
-      <h3>AI Effects</h3>
-      <p>Magic effects for your videos</p>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">Cartoon Style</div>
+      <div class="card-desc">Animated cartoon videos</div>
     </div>
-    <div class="feature-card">
-      <div class="feature-icon">📱</div>
-      <h3>Mobile Ready</h3>
-      <p>Works perfectly on phone</p>
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <div class="card-title">Mobile Ready</div>
+      <div class="card-desc">Works on any device</div>
     </div>
   </div>
 </section>
 
-<!-- GENERATOR -->
-<section class="section" id="generator">
-  <h2 class="section-title">🎬 Create Your Video</h2>
-  <p class="section-sub">Type your idea and generate instantly</p>
-  <div class="generator">
+<section class="tool-section" id="tool">
+  <div class="tool-box">
+    <h2 style="font-size:22px; font-weight:800; margin-bottom:8px;">🎬 Create Your Video</h2>
+    <p style="color:#888; font-size:13px; margin-bottom:20px;">Choose a tool and start creating</p>
+
     <div class="tabs">
       <button class="tab active" onclick="switchTab(this,'text')">📝 Text to Video</button>
-      <button class="tab" onclick="switchTab(this,'kids')">👶 Kids Video</button>
-      <button class="tab" onclick="switchTab(this,'avatar')">🤖 Avatar</button>
+      <button class="tab" onclick="switchTab(this,'image')">🖼️ Image to Video</button>
+      <button class="tab" onclick="switchTab(this,'avatar')">🧑‍🎤 AI Avatar</button>
+      <button class="tab" onclick="switchTab(this,'voice')">🎙️ AI Voice</button>
     </div>
 
-    <div class="input-area">
-      <textarea id="promptInput" placeholder="Describe your video... e.g. 'A cute cartoon rabbit jumping in a colorful garden with happy music'"></textarea>
+    <!-- Text to Video Tab -->
+    <div id="text-tab">
+      <textarea class="input-area" id="textPrompt" placeholder="Describe your video... e.g. A cute cartoon rabbit dancing in a colorful garden"></textarea>
+      <div class="settings-row">
+        <select class="select-box">
+          <option>🎨 Cartoon Style</option>
+          <option>🎬 Realistic</option>
+          <option>✨ Anime Style</option>
+          <option>🖼️ Cinematic</option>
+        </select>
+        <select class="select-box">
+          <option>⏱️ 5 seconds</option>
+          <option>⏱️ 10 seconds</option>
+          <option>⏱️ 15 seconds</option>
+        </select>
+      </div>
+      <button class="generate-btn" onclick="comingSoon()">⚡ Generate Video Free</button>
+      <div class="error-box" id="text-error"></div>
     </div>
 
-    <div class="style-chips">
-      <button class="chip selected" onclick="selectChip(this)">🎨 Cartoon</button>
-      <button class="chip" onclick="selectChip(this)">📸 Realistic</button>
-      <button class="chip" onclick="selectChip(this)">✨ Anime</button>
-      <button class="chip" onclick="selectChip(this)">🌈 Colorful</button>
-      <button class="chip" onclick="selectChip(this)">🌙 Cinematic</button>
+    <!-- Image to Video Tab -->
+    <div id="image-tab" style="display:none;">
+      <div style="border: 2px dashed rgba(168,85,247,0.4); border-radius:14px; padding:40px; text-align:center; margin-bottom:16px; cursor:pointer;" onclick="document.getElementById('imgUpload').click()">
+        <div style="font-size:40px; margin-bottom:10px;">📁</div>
+        <p style="color:#888; font-size:14px;">Click to upload image</p>
+        <input type="file" id="imgUpload" accept="image/*" style="display:none" onchange="previewImage(this)">
+      </div>
+      <div id="imgPreview"></div>
+      <button class="generate-btn" onclick="comingSoon()">⚡ Animate Image Free</button>
     </div>
 
-    <button class="generate-btn" id="genBtn" onclick="generateVideo()">
-      ✨ Generate Video Free
-    </button>
+    <!-- AI Avatar Tab -->
+    <div id="avatar-tab" style="display:none;">
+      <textarea class="input-area" placeholder="Enter script for your AI avatar..."></textarea>
+      <div class="settings-row">
+        <select class="select-box">
+          <option>👩 Female Avatar</option>
+          <option>👨 Male Avatar</option>
+          <option>🧒 Kid Avatar</option>
+        </select>
+        <select class="select-box">
+          <option>🇮🇳 Tamil</option>
+          <option>🇮🇳 Hindi</option>
+          <option>🇺🇸 English</option>
+        </select>
+      </div>
+      <button class="generate-btn" onclick="comingSoon()">⚡ Create Avatar Video</button>
+    </div>
 
-    <div class="output-box" id="outputBox">
-      <div class="loading-spinner" id="spinner"></div>
-      <p id="statusText" style="color:#a855f7;font-weight:700;">🎬 AI is creating your video...</p>
-      <p style="color:#666;font-size:13px;margin-top:8px;">This may take 30-60 seconds</p>
+    <!-- AI Voice Tab — REAL API CONNECTED! -->
+    <div id="voice-tab" style="display:none;">
+
+      <!-- API Key Section -->
+      <div class="api-key-section">
+        <div class="api-key-label">🔑 ElevenLabs API Key (One time only)</div>
+        <input type="password" class="api-input" id="elevenApiKey" placeholder="Paste your ElevenLabs API Key here...">
+        <button class="save-key-btn" onclick="saveApiKey()">💾 Save Key</button>
+        <div class="key-saved" id="keySaved">✅ API Key Saved!</div>
+      </div>
+
+      <textarea class="input-area" id="voiceText" placeholder="Type your text here... e.g. Once upon a time, in a magical forest, there lived a little bunny..."></textarea>
+
+      <div class="settings-row">
+        <select class="select-box" id="voiceSelect">
+          <option value="21m00Tcm4TlvDq8ikWAM">👧 Rachel (Kids - English)</option>
+          <option value="AZnzlk1XvdvUeBnXmlld">👩 Domi (Female)</option>
+          <option value="EXAVITQu4vr4xnSDxMaL">👩 Bella (Female)</option>
+          <option value="ErXwobaYiN019PkySvjV">👨 Antoni (Male)</option>
+          <option value="MF3mGyEYCl7XYWbV9V6O">👨 Elli (Male)</option>
+          <option value="TxGEqnHWrfWFTfGW9XjX">👨 Josh (Male)</option>
+        </select>
+        <select class="select-box" id="voiceSpeed">
+          <option value="1.0">🐢 Normal Speed</option>
+          <option value="0.8">🐌 Slow Speed</option>
+          <option value="1.2">🐇 Fast Speed</option>
+        </select>
+      </div>
+
+      <button class="generate-btn" id="voiceBtn" onclick="generateVoice()">🎙️ Generate AI Voice Free</button>
+
+      <div class="loading" id="voice-loading">
+        <div class="spinner"></div>
+        <p style="color:#a855f7; font-weight:600;">Generating AI Voice...</p>
+        <p style="color:#666; font-size:13px; margin-top:6px;">Please wait a moment...</p>
+      </div>
+
+      <div class="error-box" id="voice-error"></div>
+
+      <div class="output-box" id="voice-output">
+        <div style="font-size:36px; margin-bottom:10px;">🎙️</div>
+        <p style="font-weight:700; margin-bottom:8px; color:#a855f7;">Your AI Voice is Ready!</p>
+        <audio id="voiceAudio" controls></audio>
+        <br>
+        <button id="downloadBtn" style="margin-top:16px; background:linear-gradient(90deg,#a855f7,#ec4899); border:none; color:white; padding:12px 24px; border-radius:20px; cursor:pointer; font-weight:700;" onclick="downloadAudio()">⬇️ Download Audio</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="how">
+  <h2 class="section-title">How It Works</h2>
+  <p class="section-sub">Create amazing videos in 3 simple steps</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div style="font-size:28px; margin-bottom:10px;">✏️</div>
+      <div style="font-weight:700; margin-bottom:8px;">Type Your Idea</div>
+      <div style="color:#888; font-size:13px;">Describe what you want in simple words</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div style="font-size:28px; margin-bottom:10px;">⚡</div>
+      <div style="font-weight:700; margin-bottom:8px;">AI Generates</div>
+      <div style="color:#888; font-size:13px;">Our AI creates your content in seconds</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div style="font-size:28px; margin-bottom:10px;">⬇️</div>
+      <div style="font-weight:700; margin-bottom:8px;">Download Free</div>
+      <div style="color:#888; font-size:13px;">Download and share anywhere</div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p>✨ VideoMagic AI — Free Forever 💜</p>
-  <p style="margin-top:8px;">Made with ❤️ using AI</p>
+  <p>Made with ❤️ by <span>AI Video Studio</span> — 100% Free Forever</p>
 </footer>
 
 <script>
-  function scrollToGen() {
-    document.getElementById('generator').scrollIntoView({behavior:'smooth'});
-  }
-
-  function switchTab(el, type) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    el.classList.add('active');
-    const placeholders = {
-      text: "Describe your video... e.g. 'A cute cartoon rabbit jumping in a colorful garden'",
-      kids: "Enter kids story... e.g. 'Once upon a time a little star wanted to visit Earth'",
-      avatar: "Enter avatar script... e.g. 'Hello! Welcome to my channel. Today we learn about..'"
-    };
-    document.getElementById('promptInput').placeholder = placeholders[type];
-  }
-
-  function selectChip(el) {
-    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-  }
-
-  function generateVideo() {
-    const prompt = document.getElementById('promptInput').value.trim();
-    if (!prompt) {
-      alert('Please enter your video description!');
+  // Save API Key
+  function saveApiKey() {
+    const key = document.getElementById('elevenApiKey').value.trim();
+    if (!key) {
+      alert('Please enter your API key!');
       return;
     }
-    const btn = document.getElementById('genBtn');
-    const output = document.getElementById('outputBox');
-    const status = document.getElementById('statusText');
-    btn.disabled = true;
-    btn.textContent = '⏳ Generating...';
-    output.style.display = 'block';
+    localStorage.setItem('eleven_api_key', key);
+    document.getElementById('keySaved').style.display = 'block';
+    setTimeout(() => {
+      document.getElementById('keySaved').style.display = 'none';
+    }, 3000);
+  }
 
-    // Simulate AI generation steps
-    const steps = [
-      '🎨 Analyzing your prompt...',
-      '🤖 AI is drawing scenes...',
-      '🎬 Rendering your video...',
-      '🎵 Adding music & effects...',
-      '✅ Almost ready!'
-    ];
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < steps.length) {
-        status.textContent = steps[i];
-        i++;
-      } else {
-        clearInterval(interval);
-        document.getElementById('spinner').style.display = 'none';
-        status.textContent = '🎉 Video Ready! (API Coming Soon)';
-        status.style.color = '#10b981';
-        btn.disabled = false;
-        btn.textContent = '✨ Generate Another Video';
+  // Load saved API key
+  window.onload = function() {
+    const saved = localStorage.getItem('eleven_api_key');
+    if (saved) {
+      document.getElementById('elevenApiKey').value = saved;
+      document.getElementById('keySaved').style.display = 'block';
+    }
+  }
+
+  // Generate AI Voice
+  async function generateVoice() {
+    const apiKey = localStorage.getItem('eleven_api_key') || 
+                   document.getElementById('elevenApiKey').value.trim();
+    const text = document.getElementById('voiceText').value.trim();
+    const voiceId = document.getElementById('voiceSelect').value;
+    const errorBox = document.getElementById('voice-error');
+    const loading = document.getElementById('voice-loading');
+    const output = document.getElementById('voice-output');
+    const btn = document.getElementById('voiceBtn');
+
+    // Validations
+    errorBox.classList.remove('show');
+    output.classList.remove('show');
+
+    if (!apiKey) {
+      errorBox.textContent = '⚠️ Please enter your ElevenLabs API Key first!';
+      errorBox.classList.add('show');
+      return;
+    }
+    if (!text) {
+      errorBox.textContent = '⚠️ Please type some text first!';
+      errorBox.classList.add('show');
+      return;
+    }
+    if (text.length > 500) {
+      errorBox.textContent = '⚠️ Text too long! Keep it under 500 characters.';
+      errorBox.classList.add('show');
+      return;
+    }
+
+    // Show loading
+    loading.classList.add('show');
+    btn.disabled = true;
+
+    try {
+      const response = await fetch(
+        `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'xi-api-key': apiKey
+          },
+          body: JSON.stringify({
+            text: text,
+            model_id: 'eleven_monolingual_v1',
+            voice_settings: {
+              stability: 0.5,
+              similarity_boost: 0.75
+            }
+          })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('API Error: ' + response.status);
       }
-    }, 1500);
+
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      
+      document.getElementById('voiceAudio').src = audioUrl;
+      window.currentAudioBlob = audioBlob;
+
+      loading.classList.remove('show');
+      output.classList.add('show');
+
+    } catch (error) {
+      loading.classList.remove('show');
+      errorBox.textContent = '❌ Error: ' + error.message + ' — Check your API key!';
+      errorBox.classList.add('show');
+    }
+
+    btn.disabled = false;
+  }
+
+  // Download Audio
+  function downloadAudio() {
+    if (window.currentAudioBlob) {
+      const url = URL.createObjectURL(window.currentAudioBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ai-voice.mp3';
+      a.click();
+    }
+  }
+
+  function scrollToTool() {
+    document.getElementById('tool').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function switchTab(btn, tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    ['text','image','avatar','voice'].forEach(t => {
+      document.getElementById(t+'-tab').style.display = t === tab ? 'block' : 'none';
+    });
+  }
+
+  function comingSoon() {
+    alert('🚀 Coming Soon! AI Video generation will be connected next. AI Voice is ready now — try that tab!');
+  }
+
+  function previewImage(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('imgPreview').innerHTML =
+          `<img src="${e.target.result}" style="width:100%; border-radius:10px; margin-bottom:16px; max-height:200px; object-fit:cover;">`;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
   }
 </script>
+
 </body>
 </html>
